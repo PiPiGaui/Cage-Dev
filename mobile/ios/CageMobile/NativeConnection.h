@@ -1,0 +1,22 @@
+#import <Foundation/Foundation.h>
+NS_ASSUME_NONNULL_BEGIN
+@interface CMSavedAttempt : NSObject
+- (void)cancel;
+@end
+
+@interface CMConnection : NSObject
++ (NSString *)defaultRelay;
+@property(class, nonatomic, readonly) BOOL usesSimulatorIdentity;
++ (nullable NSString *)pairCode:(NSString *)code relay:(NSString *)relay error:(NSError **)error NS_SWIFT_NAME(pair(code:relay:));
++ (nullable NSString *)deviceFingerprint:(NSError **)error NS_SWIFT_NAME(deviceFingerprint());
++ (nullable instancetype)connectToRelay:(NSString *)relay room:(NSString *)room token:(NSString *)token
+    pin:(NSString *)pin assets:(NSString *)assets error:(NSError **)error NS_SWIFT_NAME(connect(relay:room:token:pin:assets:));
++ (nullable instancetype)connectSaved:(CMSavedAttempt *)attempt relay:(NSString *)relay lookup:(NSString *)lookup
+    pin:(NSString *)pin assets:(NSString *)assets error:(NSError **)error NS_SWIFT_NAME(connectSaved(attempt:relay:lookup:pin:assets:));
+@property(nonatomic, readonly) NSURL *launchURL;
+- (void)networkChanged;
+- (void)suspend;
+- (BOOL)resume;
+- (void)close;
+@end
+NS_ASSUME_NONNULL_END

@@ -1,0 +1,25 @@
+.usb-settings-group { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.usb-settings-group .usb-picker-body { padding: 0 16px 16px; }
+.usb-section-toggle, .usb-list-heading, .usb-refresh, .usb-device-row, .usb-decision > div, .usb-primary, .usb-secondary { display: flex; align-items: center; }
+.usb-settings-group .usb-section-toggle { width: 100%; min-height: 48px; padding: 10px 16px; gap: 10px; border: 0; background: transparent; color: var(--ink); text-align: start; }
+.usb-section-toggle strong { flex: 1; font-weight: 600; }
+.usb-section-toggle svg:last-child { color: var(--muted); }
+.usb-section-toggle .turned { transform: rotate(180deg); }
+.usb-list-heading { justify-content: space-between; gap: 8px; margin-bottom: 8px; color: var(--muted); font-size: .88rem; }
+.usb-picker-body .usb-refresh { gap: 6px; min-height: 34px; padding: 4px 9px; border: 0; border-radius: 7px; color: var(--muted); background: transparent; font: inherit; }
+.usb-picker-body .usb-device-row { width: 100%; gap: 12px; min-height: 58px; padding: 9px 12px; margin: 4px 0; text-align: start; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); }
+.usb-picker-body button.usb-device-row:hover, .usb-picker-body .usb-refresh:hover { background: var(--soft); }
+.usb-picker-body .usb-device-row[aria-pressed="true"] { border-color: var(--focus); background: var(--selected); }
+.usb-device-glyph { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; flex: none; background: var(--soft); }
+.usb-device-name { display: grid; gap: 3px; min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.usb-device-name strong { font-size: .98rem; font-weight: 580; }
+.usb-device-name small, .usb-decision p, .usb-empty { font-size: .87rem; line-height: 1.55; color: var(--muted); }
+.usb-active { font-size: .85rem; color: var(--success, var(--green)); }
+.usb-decision { padding-top: 10px; }
+.usb-decision p, .usb-empty, .usb-error { margin: 0; overflow-wrap: anywhere; }
+.usb-decision > div { justify-content: flex-end; gap: 6px; margin-top: 12px; }
+.usb-primary, .usb-secondary { justify-content: center; min-height: 36px; gap: 6px; padding: 6px 12px; border-radius: 8px; font: inherit; font-weight: 550; }
+.usb-picker-body .usb-primary { border: 1px solid transparent; color: var(--button-ink); background: var(--button, var(--ink)); }
+.usb-picker-body .usb-secondary { border: 1px solid var(--line); color: var(--ink); background: var(--paper); }
+.usb-error { margin-top: 10px; color: var(--error); }
+@media(pointer: coarse) { .usb-picker-body .usb-refresh, .usb-primary, .usb-secondary { min-height: 44px; } }

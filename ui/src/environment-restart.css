@@ -1,0 +1,8 @@
+.restart-message, .restart-error { margin: 0; font-size: .95rem; line-height: 1.65; overflow-wrap: anywhere; }
+.restart-error { color: var(--error); margin-top: 8px; }
+.restart-primary, .restart-secondary { border-radius: 8px; min-height: 38px; padding: 6px 14px; font: inherit; font-weight: 550; }
+.device-dialog-footer .restart-primary { border: 1px solid transparent; background: var(--button, var(--ink)); color: var(--button-ink); }
+.device-dialog-footer .restart-secondary { border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+.mobile-network-recovery { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 10px; padding: 3px 12px 3px 16px; border-bottom: 1px solid var(--line); background: var(--soft); color: var(--muted); font-size: 13px; }
+.mobile-network-recovery button { flex: none; color: var(--ink); }
+@media(pointer: coarse) { .restart-primary, .restart-secondary { min-height: 44px; } }

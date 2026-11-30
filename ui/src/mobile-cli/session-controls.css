@@ -1,0 +1,70 @@
+.session-controls {
+  flex: none;
+  min-width: 0;
+  padding-inline: 16px;
+  color: var(--ink);
+}
+.setting-summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.setting-summary svg { flex: none; }
+.setting-summary:hover, .setting-summary[aria-expanded="true"] { color: var(--ink); background: var(--soft); }
+.setting-trigger-label { display: none; white-space: nowrap; }
+.setting-trigger-current { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.session-composer-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  gap: 4px;
+  padding-block-end: 4px;
+  container: composer-tools / inline-size;
+}
+.session-composer-tools .phone-file-strip { padding-block-end: 0; }
+.session-composer-tools .session-controls { flex: 0 0 auto; padding: 0; margin-inline-start: auto; }
+.session-composer-tools .setting-trigger-label,
+.session-composer-tools .setting-trigger-current,
+.session-composer-tools .setting-trigger-caret { display: none; }
+@container composer-tools (min-width: 390px) {
+  .session-composer-tools .setting-trigger-label { display: inline; }
+}
+@container composer-tools (min-width: 500px) {
+  .session-composer-tools .session-controls { max-width: 50%; }
+  .session-composer-tools .setting-trigger-label { display: none; }
+  .session-composer-tools .setting-trigger-current,
+  .session-composer-tools .setting-trigger-caret { display: inline; }
+}
+.session-settings-editor {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.session-observed-controls { grid-column: 1 / -1; color: var(--muted); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.session-setting { min-width: 0; }
+.session-setting-name { display: block; margin: 0 0 3px 2px; font-size: 13px; color: var(--muted); }
+.session-setting .inline-select { display: block; width: 100%; }
+.session-setting .inline-select-trigger {
+  width: 100%;
+  padding-inline: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+}
+.session-settings-editor small, .session-settings-editor [role="alert"] { grid-column: 1 / -1; }
+.session-settings-editor small { color: var(--muted); font-size: 12px; line-height: 1.55; }
+.session-settings-editor [role="alert"] { color: var(--error); font-size: 13px; }

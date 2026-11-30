@@ -1,0 +1,60 @@
+.code-block-heading {
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding-inline-end:4px; background:var(--soft);
+}
+.code-block-heading > small { flex:1; }
+.code-run {
+  display:inline-flex; align-items:center; gap:5px; min-height:34px; padding:3px 9px;
+  border:0; border-radius:7px; background:transparent; color:var(--green); font-size:13px; font-weight:600;
+}
+.code-run:hover, .mobile-shell-trigger[aria-expanded="true"] { background:var(--selected); color:var(--green); }
+.workspace-body { position:relative; }
+.phone-shell-panel {
+  position:absolute; inset:0; z-index:5; display:flex; flex-direction:column; min-width:0; min-height:0;
+  background:var(--paper); color:var(--ink); padding-block-end:var(--safe-bottom, 0px);
+}
+.phone-shell-heading, .phone-shell-tools, .phone-shell-keys, .phone-shell-input, .phone-shell-end {
+  flex:none; display:flex; align-items:center; gap:6px; min-width:0;
+}
+.phone-shell-heading { padding:3px 8px 3px 14px; min-height:48px; border-bottom:1px solid var(--line); }
+.phone-shell-heading > strong { font-size:15px; font-weight:620; }
+.shell-workspace-name { margin-inline-start:4px; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--muted); font-size:13px; }
+.phone-shell-heading > svg { color:var(--muted); }
+.phone-shell-tools { padding:4px 8px; border-bottom:1px solid var(--line); }
+.phone-shell-tools .inline-select { min-width:0; flex:1; }
+.phone-shell-tools .inline-select-trigger { padding-inline:8px; color:var(--ink); }
+.phone-shell-tools button:not(.inline-select-trigger), .phone-shell-keys button, .phone-shell-input button,
+.phone-shell-end button, .phone-shell-notice button {
+  display:inline-flex; align-items:center; justify-content:center; gap:5px; padding:4px 10px;
+  border:1px solid transparent; border-radius:8px; color:var(--ink); background:transparent;
+  min-height:40px; white-space:nowrap; font-size:13px;
+}
+.phone-shell-tools button:not(.inline-select-trigger):hover, .phone-shell-tools .inline-select-trigger:hover { background:var(--soft); }
+.phone-shell-tools button[aria-pressed="true"] { color:var(--green); background:var(--selected); }
+.phone-shell-tools button[aria-label="关闭并结束当前终端"] { color:var(--muted); }
+.phone-shell-screen { position:relative; min-height:0; flex:1; background:var(--paper); }
+.phone-shell-grid, .phone-shell-selection { position:absolute; inset:0; margin:0; padding:10px; }
+.phone-shell-grid .xterm { height:100%; }
+.phone-shell-selection {
+  z-index:1; overflow:auto; background:var(--paper); color:var(--ink);
+  user-select:text; -webkit-user-select:text; white-space:pre-wrap; overflow-wrap:anywhere;
+  font:13px/1.45 ui-monospace, Menlo, monospace;
+}
+.phone-shell-keys { padding:6px 8px 0; border-top:1px solid var(--line); overflow-x:auto; gap:4px; }
+.phone-shell-keys button { flex:1; min-width:30px; min-height:36px; background:var(--soft); padding-inline:5px; font:12px/1.3 ui-monospace, Menlo, monospace; }
+.phone-shell-keys button:active, .phone-shell-keys button:hover { background:var(--selected); }
+.phone-shell-input { padding:6px 8px 8px; gap:6px; }
+.phone-shell-input textarea {
+  flex:1; min-width:0; min-height:44px; max-height:84px; resize:none;
+  border:1px solid var(--line); border-radius:10px; padding:10px;
+  background:var(--paper); color:var(--ink); font:16px/1.35 ui-monospace, Menlo, monospace;
+}
+.phone-shell-input button { min-height:44px; font-weight:600; padding-inline:14px; background:var(--ink); color:var(--button-ink); }
+.phone-shell-end, .phone-shell-notice { margin:6px 10px; padding:8px 10px; border-radius:9px; background:var(--soft); font-size:13px; }
+.phone-shell-end { flex-wrap:wrap; }
+.phone-shell-end button { border-color:var(--line); background:var(--paper); }
+.phone-shell-end button:last-child, .phone-shell-notice { color:var(--error); }
+.phone-shell-empty { flex:1; display:grid; place-content:center; }
+.phone-shell-empty button { background:var(--ink); color:var(--button-ink); }
+.phone-shell-panel[data-wide="true"] { position:relative; inset:auto; z-index:2; flex:0 0 50%; max-width:50%; border-inline-start:1px solid var(--line); }
+.workspace-body:has(.phone-shell-panel[data-wide="true"]) > .workspace-sidebar { display:none; }
